@@ -1,0 +1,27 @@
+# --- Python/Django Base ---
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+local_settings.py
+
+# --- Virtual Environments ---
+# Even if your venv is outside, keep these for safety
+venv/
+env/
+ENV/
+bin/
+lib/
+share/
+
+# --- Static & Media ---
+# Ignore collected static files (the folder used for deployment)
+staticfiles/
+# Usually keep media/ ignored to avoid pushing user-uploaded files
+media/
+
+# --- Development Tools ---
+.vscode/
+.idea/
+*.log
+.DS_Store

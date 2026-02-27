@@ -1,0 +1,191 @@
+/* home.css - Final Responsive Design */
+:root {
+  --primary: #00ffa3;
+  --primary-glow: rgba(0, 255, 163, 0.3);
+  --bg-dark: #05070a;
+  --text-white: #ffffff;
+  --text-muted: #8a8f98;
+  --glass: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode {
+  --bg-dark: #f8fafc;
+  --text-white: #0f172a;
+  --text-muted: #64748b;
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  /* Perfect centering */
+  padding: 1.5rem;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Toggle Button Arrangement - Fixed and Scaled */
+.theme-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  padding: 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Hide Moon by default (in Dark Mode) */
+body.dark-mode .icon-moon {
+  display: block;
+}
+
+body.dark-mode .icon-sun {
+  display: none;
+}
+
+/* Hide Sun in Light Mode */
+body.light-mode .icon-sun {
+  display: block;
+}
+
+body.light-mode .icon-moon {
+  display: none;
+}
+
+/* Background Animation */
+.aura-container {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.aura-blob {
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  max-width: 600px;
+  background: var(--primary);
+  filter: blur(clamp(60px, 10vw, 120px));
+  opacity: 0.12;
+  border-radius: 50%;
+  animation: orbit 20s infinite alternate ease-in-out;
+}
+
+@keyframes orbit {
+  from {
+    transform: translate(-15%, -15%);
+  }
+
+  to {
+    transform: translate(20%, 20%);
+  }
+}
+
+/* Final Responsive Card */
+.landing-card {
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: clamp(2rem, 8vw, 4.5rem);
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
+  margin: auto;
+  /* Safety for short viewports */
+}
+
+h1 {
+  font-size: clamp(2.2rem, 9vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.2rem;
+  line-height: 1.05;
+}
+
+h1 span {
+  color: var(--primary);
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2.8rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  max-width: 42ch;
+  margin-inline: auto;
+}
+
+/* Button Layout - Mobile Stacks, Desktop Rows */
+.cta-group {
+  display: flex;
+  flex-direction: column;
+  /* Column for all widths */
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.btn {
+  padding: 1.1rem 2rem;
+  border-radius: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #05070a;
+  box-shadow: 0 10px 25px var(--primary-glow);
+}
+
+.btn-secondary {
+  background: var(--glass);
+  color: var(--text-white);
+  border: 1px solid var(--border);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Footer Styling */
+.card-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

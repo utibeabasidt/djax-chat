@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Django Chat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/register-and-login.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+  </head>
+  <body class="dark-mode">
+    <button id="theme-toggle" class="theme-btn">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+
+    <div class="dashboard-container">
+      <aside class="sidebar card">
+        <div class="sidebar-header">
+          <h3>Your Rooms</h3>
+          <button class="btn-icon">+</button>
+        </div>
+        <div class="room-list">
+          <a href="#" class="room-item active">
+            <div class="room-icon">#</div>
+            <div class="room-info">
+              <span class="room-name">General Chat</span>
+              <span class="room-status">3 online</span>
+            </div>
+          </a>
+          <a href="#" class="room-item">
+            <div class="room-icon">#</div>
+            <div class="room-info">
+              <span class="room-name">Python Devs</span>
+              <span class="room-status">12 online</span>
+            </div>
+          </a>
+        </div>
+        <div class="sidebar-footer">
+          <p>Logged in as: <strong>{{ user.username }}</strong></p>
+          <a href="{% url 'logout' user.username %}" class="logout-link"
+            >Logout</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-view card">
+        <div class="welcome-content">
+          <div class="aura-blob"></div>
+          <h1>Welcome, <span>{{ user.username }}</span>!</h1>
+          <p>
+            Select a room from the sidebar to start chatting, or create a new
+            one to invite your friends.
+          </p>
+          <div class="action-grid">
+            <button class="btn btn-primary">Create New Room</button>
+            <button class="btn btn-secondary">Join via Code</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="{% static 'js/theme.js' %}"></script>
+  </body>
+</html>

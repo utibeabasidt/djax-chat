@@ -1,0 +1,51 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Djax Chat | Real-Time Connection</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+  </head>
+  <body class="dark-mode">
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+
+    <div class="aura-container">
+      <div class="aura-blob"></div>
+      <div class="aura-blob"></div>
+    </div>
+
+    <main class="landing-card">
+      <div class="content">
+        <h1>Djax<span>Chat</span></h1>
+        <p>
+          Instant messaging powered by Django and AJAX. Join a room, share the
+          link, and start talking in seconds.
+        </p>
+
+        <div class="cta-group">
+          <a href="{% url 'register' %}" class="btn btn-primary"
+            >Create an Account</a
+          >
+          <a href="{% url 'login' %}" class="btn btn-secondary">Sign In</a>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span>Built with Django and AJAX</span>
+        <span class="dot">•</span>
+        <span>Always Open Source</span>
+      </div>
+    </main>
+
+    <script src="{% static 'js/theme.js'%}"></script>
+  </body>
+</html>

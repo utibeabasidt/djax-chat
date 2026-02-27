@@ -1,0 +1,55 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Django Chat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/register-and-login.css' %}" />
+  </head>
+  <body class="dark-mode">
+    <button id="theme-toggle" class="theme-btn">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+
+    <main class="auth-card">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Log in to continue chatting</p>
+
+      <form method="POST" class="form-container">
+        <div class="input-group">
+          <label>Username</label>
+          <input
+            type="text"
+            name="username"
+            placeholder="Your handle"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>New here? <a href="{% url 'register' %}">Create account</a></p>
+        <a href="{% url 'home' %}" class="back-home">← Back to home</a>
+      </div>
+    </main>
+
+    <script src="{% static 'js/theme.js'%}"></script>
+  </body>
+</html>
