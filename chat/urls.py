@@ -7,7 +7,7 @@ urlpatterns = [
   path('login/', views.login, name='login'),
   path('logout/<str:username>/', views.logout, name='logout'),
   path('dashboard/<str:username>/', views.dashboard, name='dashboard'),
-  path('start-chat/<str:username>', views.start_chat, name='start_chat'),
-  path('check-chat/<str:username>/', views.check_chat, name='check_chat'),
-  path('chat/<str:username>/', views.chat, name='chat'),
+  path('start-chat/<str:username>/', views.create_room, name='create_room'),
+  path('join-room/<str:username>/', views.join_room, name='join_room'),
+  path('room/<str:username>/', views.room, name='room'),
 ]

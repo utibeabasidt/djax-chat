@@ -100,6 +100,55 @@ body.light-mode .icon-moon {
   }
 }
 
+/* home.css - Floating Home Messages */
+
+.messages-container {
+  position: fixed;
+  /* Floats above the aura and card */
+  top: 5rem;
+  /* Positioned below the theme toggle */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  z-index: 2000;
+  pointer-events: none;
+  /* Allows clicking through to buttons underneath */
+}
+
+.success-message {
+  pointer-events: auto;
+  /* Re-enable clicking for the message itself */
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  animation: slideInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(0, 255, 163, 0.15);
+  color: var(--primary);
+  border-color: rgba(0, 255, 163, 0.3);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Final Responsive Card */
 .landing-card {
   background: var(--glass);

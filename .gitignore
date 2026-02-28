@@ -15,10 +15,9 @@ lib/
 share/
 
 # --- Static & Media ---
-# Ignore collected static files (the folder used for deployment)
-staticfiles/
 # Usually keep media/ ignored to avoid pushing user-uploaded files
 media/
+static/
 
 # --- Development Tools ---
 .vscode/

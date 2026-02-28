@@ -18,7 +18,45 @@
       <span class="icon-moon">🌙</span>
     </button>
 
+    <div class="messages-container">
+      {% for message in messages %} {% if message.tags == 'success' %}
+      <!-- Pops the success message gotten from login -->
+      <p class="success-message">{{ message }}</p>
+      {% endif %} {% endfor %}
+    </div>
+
     <div class="dashboard-container">
+      <main class="main-view card">
+        <div class="welcome-content">
+          {% if user.is_authenticated %}
+          <div class="aura-blob"></div>
+          <h1>Welcome, <span>{{ user.username }}</span>!</h1>
+          <p>
+            Select a room from the sidebar to start chatting, or create a new
+            one to invite your friends.
+          </p>
+          <div class="action-grid">
+            <a
+              href="{% url 'create_room' user.username %}"
+              class="btn btn-primary"
+              >Create New Room</a
+            >
+            <a
+              href="{% url 'join_room' user.username %}"
+              class="btn btn-secondary"
+              >Join via Code</a
+            >
+          </div>
+          {% else %}
+          <h1>Welcome to DjaxChat!</h1>
+          <p>
+            Please <a href="{% url 'login' %}">log in</a> or
+            <a href="{% url 'register' %}">register</a> to start chatting.
+          </p>
+          {% endif %}
+        </div>
+      </main>
+
       <aside class="sidebar card">
         <div class="sidebar-header">
           <h3>Your Rooms</h3>
@@ -47,23 +85,9 @@
           >
         </div>
       </aside>
-
-      <main class="main-view card">
-        <div class="welcome-content">
-          <div class="aura-blob"></div>
-          <h1>Welcome, <span>{{ user.username }}</span>!</h1>
-          <p>
-            Select a room from the sidebar to start chatting, or create a new
-            one to invite your friends.
-          </p>
-          <div class="action-grid">
-            <button class="btn btn-primary">Create New Room</button>
-            <button class="btn btn-secondary">Join via Code</button>
-          </div>
-        </div>
-      </main>
     </div>
 
     <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/messagetimeout.js' %}"></script>
   </body>
 </html>

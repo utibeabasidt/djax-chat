@@ -24,10 +24,9 @@
       <br /><br />
       <div class="messages-container">
         {% for message in messages %} {% if message.tags == 'error' %}
+        <!-- Pops the error message after a user has done wrong input -->
         <p class="error-message">{{ message }}</p>
-        {% else %}
-        <p class="success-message">{{ message }}</p>
-        {% endif %} {% endfor %}
+        {% else %} {% endif %} {% endfor %}
       </div>
 
       <form method="POST" class="form-container">
@@ -88,5 +87,6 @@
     </main>
 
     <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/messagetimeout.js' %}"></script>
   </body>
 </html>
