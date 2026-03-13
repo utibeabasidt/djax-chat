@@ -1,0 +1,12 @@
+.input-row {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input {
+  padding: 5px;
+}

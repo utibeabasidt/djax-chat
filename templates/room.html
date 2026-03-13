@@ -1,123 +1,79 @@
+{% load static %}
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      body {
-        margin: 0 auto;
-        max-width: 800px;
-        padding: 0 20px;
-      }
-
-      .container {
-        border: 2px solid #dedede;
-        background-color: #f1f1f1;
-        border-radius: 5px;
-        padding: 10px;
-        margin: 10px 0;
-      }
-
-      .darker {
-        border-color: #ccc;
-        background-color: #ddd;
-      }
-
-      .container::after {
-        content: "";
-        clear: both;
-        display: table;
-      }
-
-      .container img {
-        float: left;
-        max-width: 60px;
-        width: 100%;
-        margin-right: 20px;
-        border-radius: 50%;
-      }
-
-      .container img.right {
-        float: right;
-        margin-left: 20px;
-        margin-right: 0;
-      }
-
-      .time-right {
-        float: right;
-        color: #aaa;
-      }
-
-      .time-left {
-        float: left;
-        color: #999;
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ room.room_name }} | DjaxChat</title>
+    <link rel="stylesheet" href="{% static 'css/room.css' %}" />
   </head>
   <body>
-    <h2>{{room_name}} - {{username}}</h2>
-
-    <div id="display">
-      <!-- <div class="container darker">
-        <b>Tom</b>
-        <p>Hello Everyone, How Are You Guys Doing?</p>
-        <span class="time-left">20th, April 2021</span>
-      </div> -->
+    <div class="messages-container">
+      {% for message in messages %}
+      <p class="{{ message.tags }}-message">{{ message }}</p>
+      {% endfor %}
     </div>
 
-    <div class="container">
-      <style>
-        input[type="text"],
-        select {
-          width: 100%;
-          padding: 12px 20px;
-          margin: 8px 0;
-          display: inline-block;
-          border: 1px solid #ccc;
-          border-radius: 4px;
-          box-sizing: border-box;
-        }
+    <header class="chat-header">
+      <a href="{% url 'dashboard' user.username %}" class="back-home">← Back</a>
+      <h2>{{ room.room_name }}</h2>
+    </header>
 
-        input[type="submit"] {
-          width: 100%;
-          background-color: #4caf50;
-          color: white;
-          padding: 14px 20px;
-          margin: 8px 0;
-          border: none;
-          border-radius: 4px;
-          cursor: pointer;
-        }
+    <main class="chat-window" id="display">
+      <div class="message-wrapper">
+        <div class="message-container">
+          <p>Welcome to the room! How can I help?</p>
+        </div>
+      </div>
 
-        input[type="submit"]:hover {
-          background-color: #45a049;
-        }
+      <div class="message-wrapper me">
+        <div class="message-container">
+          <p>Just testing out this new Glassmorphism UI. Looks clean!</p>
+        </div>
+      </div>
+    </main>
 
-        div {
-          border-radius: 5px;
-          background-color: #f2f2f2;
-          padding: 20px;
-        }
-      </style>
-
-      <!-- We will not use any method to submit the form, instead we will use JavaScript to send the message to the server and then display it in the chat room without refreshing the page. So we will just give the form an id and then use JavaScript to get the form data and send it to the server. -->
-      <form id="post-form">
+    <footer class="chat-input-area">
+      <!-- We are not posting this form to the server to avoid reloading of page. We will be sending in the data to javascript -->
+      <form id="post-form" class="input-container">
         {% csrf_token %}
-        <!-- inputs that are hidden are used to send the default username and room id to the server when the user sends a message, so that the server can associate the message with the correct user and room. -->
         <input
           type="hidden"
           name="username"
           id="username"
-          value="{{username}}"
+          value="{{ username }}"
         />
         <input
           type="hidden"
-          name="room_id"
-          id="room_id"
-          value="{{room_details.id}}"
+          name="room_name"
+          id="room_name"
+          value="{{ room.room_name }}"
         />
-        <input type="text" name="message" id="message" width="100px" />
-        <input type="submit" value="Send" />
+
+        <input
+          type="text"
+          name="message"
+          id="message"
+          placeholder="Type a message..."
+          required
+        />
+        <button type="submit" id="send-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path
+              fill="currentColor"
+              d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"
+            ></path>
+          </svg>
+        </button>
       </form>
-    </div>
+    </footer>
+
+    <script src="{% static 'js/messagetimeout.js' %}"></script>
+    <script
+      src="https://code.jquery.com/jquery-3.1.1.min.js"
+      integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="
+      crossorigin="anonymous"
+    ></script>
+    <script src="{% static 'js/room.js' %}"></script>
   </body>
 </html>

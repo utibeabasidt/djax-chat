@@ -3,11 +3,13 @@ from chat.models import Room, Message
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.decorators import login_required
 
-# Create your views here.
+# HOME
 def home(request):
   return render(request, 'home.html')
 
+# REGISTER
 def register(request):
   if request.method == 'POST':
     username = request.POST.get('username')
@@ -42,10 +44,11 @@ def register(request):
     
     User.objects.create_user(username=username, email=email, password=password)
     messages.success(request, 'Account created successfully. Please log in.')
-    return redirect('login')
+    return redirect('/login/')
   else:
     return render(request, 'register.html')
 
+# LOGIN
 def login(request):
   if request.method == 'POST':
     username = request.POST.get('username')
@@ -59,36 +62,78 @@ def login(request):
       return redirect(f'/dashboard/{username}/') # redirect to the dashboard after successful login. This should be the proper way for user url routing.
     else:
       messages.error(request, 'Invalid username or password.')
-      return redirect('login')
+      return redirect('/login/')
   else:
     return render(request, 'login.html')
 
+# LOGOUT
 def logout(request, username): 
   auth_logout(request)
   messages.success(request, 'Logout successful.')
-  return redirect('home') # redirect to home page after logout. This should be the proper way for user url routing.
+  return redirect('/home/') # redirect to home page after logout. This should be the proper way for user url routing.
 
+# DASHBOARD
+@login_required(login_url='login') # automatically redirects to the login page if the user is not logged in
 def dashboard(request, username):
+  # if the user url is incorrect, refresh the page with the correct url route
+  if request.user.username != username:
+    username=request.user.username
+    return redirect(f'/dashboard/{username}/')
   return render(request, 'dashboard.html')
 
+@login_required(login_url='login')
 def create_room(request, username):
-  context = {
-    'username': username.capitalize(),
-  }
-  return render(request, 'create-room.html', context)
-
-
+  if request.user.username != username:
+    username=request.user.username
+    return redirect(f'/create_room/{username}/')
+  if request.method == 'POST':
+    room_name = request.POST.get('room_name')
+    room_code = request.POST.get('room_code')
+    if Room.objects.filter(room_name=room_name).exists():
+      messages.error(request, 'Room name already exists. Please choose a different name.')
+      return render(request, 'create-room.html')
+    if Room.objects.filter(room_code=room_code).exists():
+      messages.error(request, 'Room code already exists. Please choose a different code.')
+      return render(request, 'create-room.html')
     
+    Room.objects.create(room_name=room_name, room_code=room_code)
+    messages.success(request, f'Room "{room_name}" created successfully. You can now join the room.')
+    return redirect(f'/room/{username}/?room-name={room_name}') # redirect to room page after creating a room. This should be the proper way for user url routing.
+  else:
+    return render(request, 'create-room.html')
+
+@login_required(login_url='login')
+def join_room(request, username):
+  if request.user.username != username:
+    username = request.user.username
+    return redirect(f'/join_room/{username}')
+  if request.method == 'POST':
+    room_name = request.POST.get('room_name')
+    room_code = request.POST.get('room_code')
+
+    try:
+      room = Room.objects.get(room_name=room_name)
+      if room.room_code == room_code:
+        messages.success(request, f'Joined room "{room_name}" successfully.')
+        return redirect(f'/room/{username}/?room-name={room_name}') # redirect to room page after joining a room. This should be the proper way for user url routing.
+      else:
+        messages.error(request, 'Incorrect room code. Please try again.')
+        return render(request, 'join-room.html')
+    except Room.DoesNotExist:
+      messages.error(request, 'Room does not exist. Please check the room name and try again.')
+  return render(request, 'join-room.html')
+    
+@login_required(login_url='login')
 def room(request, username):
-  room_name = request.GET.get('chat-name') # get the room name from the url
+  room_name = request.GET.get('room-name')
+  if request.user.username != username:
+    username = request.user.username
+    return redirect(f'/room/{username}/?room-name={room_name}')
+  room = Room.objects.get(room_name=room_name) # getting all the objects that belong to the Room that has the room-name on the url (object = url)
+  username = User.objects.get(username=username) # get the username from the DB (var = object)
+  
   context = {
-    'username': username.capitalize(),
-    'room_name': room_name,
+    'username': username,
+    'room': room
   }
   return render(request, 'room.html', context)
-
-def join_room(request, username):
-  context = {
-    'username': username.capitalize(),
-  }
-  return render(request, 'join-room.html', context)

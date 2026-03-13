@@ -1,240 +1,81 @@
-/* home.css - Final Responsive Design */
-:root {
-  --primary: #00ffa3;
-  --primary-glow: rgba(0, 255, 163, 0.3);
-  --bg-dark: #05070a;
-  --text-white: #ffffff;
-  --text-muted: #8a8f98;
-  --glass: rgba(255, 255, 255, 0.03);
-  --border: rgba(255, 255, 255, 0.1);
-}
-
-body.light-mode {
-  --bg-dark: #f8fafc;
-  --text-white: #0f172a;
-  --text-muted: #64748b;
-  --glass: rgba(255, 255, 255, 0.7);
-  --border: rgba(0, 0, 0, 0.05);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-white);
+  font-family: "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  /* Perfect centering */
-  padding: 1.5rem;
-  overflow-x: hidden;
-  position: relative;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  margin: 0;
+  background-color: #f5f5f5;
+  color: #333;
 }
 
-/* Toggle Button Arrangement - Fixed and Scaled */
-.theme-btn {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 1000;
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  padding: 0.8rem;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 1.2rem;
-}
-
-/* Hide Moon by default (in Dark Mode) */
-body.dark-mode .icon-moon {
-  display: block;
-}
-
-body.dark-mode .icon-sun {
-  display: none;
-}
-
-/* Hide Sun in Light Mode */
-body.light-mode .icon-sun {
-  display: block;
-}
-
-body.light-mode .icon-moon {
-  display: none;
-}
-
-/* Background Animation */
 .aura-container {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+  display: none;
 }
-
-.aura-blob {
-  position: absolute;
-  width: 70vw;
-  height: 70vw;
-  max-width: 600px;
-  background: var(--primary);
-  filter: blur(clamp(60px, 10vw, 120px));
-  opacity: 0.12;
-  border-radius: 50%;
-  animation: orbit 20s infinite alternate ease-in-out;
-}
-
-@keyframes orbit {
-  from {
-    transform: translate(-15%, -15%);
-  }
-
-  to {
-    transform: translate(20%, 20%);
-  }
-}
-
-/* home.css - Floating Home Messages */
 
 .messages-container {
-  position: fixed;
-  /* Floats above the aura and card */
-  top: 5rem;
-  /* Positioned below the theme toggle */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 400px;
-  z-index: 2000;
-  pointer-events: none;
-  /* Allows clicking through to buttons underneath */
+  margin-bottom: 20px;
 }
 
 .success-message {
-  pointer-events: auto;
-  /* Re-enable clicking for the message itself */
-  padding: 1rem 1.5rem;
-  border-radius: 16px;
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--border);
-  animation: slideInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  background: rgba(0, 255, 163, 0.15);
-  color: var(--primary);
-  border-color: rgba(0, 255, 163, 0.3);
+  padding: 10px 15px;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
 }
 
-@keyframes slideInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px) scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Final Responsive Card */
 .landing-card {
-  background: var(--glass);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  padding: clamp(2rem, 8vw, 4.5rem);
-  width: 100%;
-  max-width: 520px;
+  background: white;
+  padding: 40px;
+  border: 1px solid #ddd;
   text-align: center;
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
-  margin: auto;
-  /* Safety for short viewports */
+  max-width: 500px;
+  width: 90%;
 }
 
 h1 {
-  font-size: clamp(2.2rem, 9vw, 3.8rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  margin-bottom: 1.2rem;
-  line-height: 1.05;
+  margin-top: 0;
 }
 
 h1 span {
-  color: var(--primary);
+  color: #555;
 }
 
 p {
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 2.8rem;
-  font-size: clamp(1rem, 3vw, 1.2rem);
-  max-width: 42ch;
-  margin-inline: auto;
+  color: #666;
+  line-height: 1.5;
 }
 
-/* Button Layout - Mobile Stacks, Desktop Rows */
 .cta-group {
+  margin-top: 20px;
   display: flex;
-  flex-direction: column;
-  /* Column for all widths */
-  gap: 1rem;
-  width: 100%;
-  max-width: 320px;
-  margin: 0 auto;
+  gap: 10px;
+  justify-content: center;
 }
 
 .btn {
-  padding: 1.1rem 2rem;
-  border-radius: 16px;
-  font-weight: 700;
+  padding: 10px 20px;
   text-decoration: none;
+  border: 1px solid #ccc;
+  color: #333;
   font-size: 1rem;
-  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  white-space: nowrap;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: #05070a;
-  box-shadow: 0 10px 25px var(--primary-glow);
+  background-color: #333;
+  color: white;
+  border-color: #333;
 }
 
 .btn-secondary {
-  background: var(--glass);
-  color: var(--text-white);
-  border: 1px solid var(--border);
+  background-color: white;
 }
 
-.btn:hover {
-  transform: translateY(-4px);
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-/* Footer Styling */
 .card-footer {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: #999;
 }

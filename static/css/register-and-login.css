@@ -1,223 +1,44 @@
-/* auth.css - Synced with login.html */
-:root {
-  --primary: #00ffa3;
-  --primary-glow: rgba(0, 255, 163, 0.3);
-  --bg-dark: #05070a;
-  --text-white: #ffffff;
-  --text-muted: #8a8f98;
-  --glass: rgba(255, 255, 255, 0.03);
-  --border: rgba(255, 255, 255, 0.1);
-}
-
-body.light-mode {
-  --bg-dark: #f8fafc;
-  --text-white: #0f172a;
-  --text-muted: #64748b;
-  --glass: rgba(255, 255, 255, 0.7);
-  --border: rgba(0, 0, 0, 0.05);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-white);
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+  font-family: "Courier New", monospace;
   padding: 2rem 1rem;
-  overflow-x: hidden;
-  position: relative;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  background-color: #f5f5f5;
+  color: #333;
 }
 
-/* Theme Toggle - Single Button Logic */
-.theme-btn {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 1000;
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  padding: 0.8rem;
-  border-radius: 12px;
-  cursor: pointer;
+main {
+  background: white;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  max-width: 400px;
+  margin: 0 auto;
 }
 
-body.dark-mode .icon-moon,
-body.light-mode .icon-sun {
-  display: block;
-}
-
-body.dark-mode .icon-sun,
-body.light-mode .icon-moon {
-  display: none;
-}
-
-/* The Card - Matches <main class="auth-card"> */
-.auth-card {
-  background: var(--glass);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  padding: clamp(1.5rem, 6vw, 3.5rem);
-  width: 100%;
-  max-width: 460px;
-  text-align: center;
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
-}
-
-/* Messages Styling */
 .messages-container {
-  width: 100%;
-  margin-bottom: 1.5rem;
-  animation: fadeInDown 0.5s ease;
+  margin-bottom: 1rem;
 }
 
-.error-message,
-.success-message {
-  padding: 1rem 1.2rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.8rem;
-  display: flex;
-  align-items: center;
-  border: 1px solid transparent;
-}
-
-/* Error Style: Soft Red/Pink */
 .error-message {
-  background: rgba(255, 71, 87, 0.1);
-  color: #ff4757;
-  border-color: rgba(255, 71, 87, 0.2);
+  color: #d32f2f;
+  background: #ffebee;
+  padding: 0.5rem;
+  border: 1px solid #ef9a9a;
 }
 
-.error-message::before {
-  content: '⚠️';
-  margin-right: 10px;
-}
-
-/* Success Style: The Primary Green */
 .success-message {
-  background: rgba(0, 255, 163, 0.1);
-  color: var(--primary);
-  border-color: rgba(0, 255, 163, 0.2);
-}
-
-.success-message::before {
-  content: '✅';
-  margin-right: 10px;
-}
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Form - Matches <form class="form-container"> */
-.form-container {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 2rem;
-}
-
-/* Groups - Matches <div class="input-group"> */
-.input-group {
-  text-align: left;
-}
-
-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-  margin-left: 0.2rem;
+  color: #388e3c;
+  background: #e8f5e9;
+  padding: 0.5rem;
+  border: 1px solid #a5d6a7;
 }
 
 input {
+  display: block;
   width: 100%;
-  padding: 1rem 1.2rem;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.1);
-  color: var(--text-white);
-  font-family: inherit;
-  font-size: 1rem;
-  outline: none;
-  transition: 0.3s ease;
+  padding: 8px;
+  margin: 5px 0 15px 0;
 }
 
-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px var(--primary-glow);
-}
-
-/* Button - Matches <button class="btn btn-primary"> */
-.btn {
-  width: 100%;
-  padding: 1.1rem;
-  border-radius: 14px;
-  font-weight: 700;
-  font-size: 1rem;
+button {
+  padding: 10px 15px;
   cursor: pointer;
-  border: none;
-  display: flex;
-  /* Ensures centering */
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #05070a;
-  box-shadow: 0 10px 25px var(--primary-glow);
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.1);
-}
-
-/* Footer - Matches <div class="auth-footer"> */
-.auth-footer {
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.auth-footer p {
-  margin-bottom: 0.5rem;
-}
-
-.auth-footer a {
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.back-home {
-  display: inline-block;
-  margin-top: 1rem;
-  text-decoration: none;
-  opacity: 0.7;
 }

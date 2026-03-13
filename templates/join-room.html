@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join Room | DjaxChat</title>
+    <link rel="stylesheet" href="{% static 'css/register-and-login.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/join-room.css' %}" />
+  </head>
+  <body>
+    <main class="auth-card">
+      <div class="join-icon">🔐</div>
+      <h2>Join a Room</h2>
+
+      <div class="messages-container">
+        {% for message in messages %} {% if message.tags == 'error' %}
+        <p class="error-message">{{ message }}</p>
+        {% endif %} {% endfor %}
+      </div>
+
+      {% if user.is_authenticated %}
+      <form method="POST" action="{% url 'join_room' user.username %}">
+        {% csrf_token %}
+
+        <div>
+          <label for="room_name">Room Name</label>
+          <input
+            type="text"
+            name="room_name"
+            id="room_name"
+            placeholder="e.g. Developers"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="room_code">Secret Code</label>
+          <input
+            type="password"
+            name="room_code"
+            id="room_code"
+            placeholder="••••"
+            required
+          />
+        </div>
+
+        <button type="submit">Enter Room</button>
+      </form>
+
+      <div>
+        <a href="{% url 'dashboard' user.username %}" class="back-home"
+          >← Back to Dashboard</a
+        >
+      </div>
+      {% else %}
+      <p class="error-message">You must be logged in to join a room.</p>
+      <div>
+        <a href="{% url 'login' %}">Log In</a>
+        <a href="{% url 'register' %}">Register</a>
+      </div>
+      {% endif %}
+    </main>
+
+    <script src="{% static 'js/messagetimeout.js' %}"></script>
+  </body>
+</html>

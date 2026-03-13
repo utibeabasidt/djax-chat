@@ -6,62 +6,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login | Django Chat</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="{% static 'css/register-and-login.css' %}" />
   </head>
-  <body class="dark-mode">
-    <button id="theme-toggle" class="theme-btn">
-      <span class="icon-sun">☀️</span>
-      <span class="icon-moon">🌙</span>
-    </button>
-
-    <main class="auth-card">
+  <body>
+    <main>
       <h2>Welcome Back</h2>
-      <p class="subtitle">Log in to continue chatting</p>
 
       <div class="messages-container">
         {% for message in messages %} {% if message.tags == 'error' %}
-        <!-- Pops the error message after a user has done wrong input -->
         <p class="error-message">{{ message }}</p>
         {% else %}
-        <!-- Pops the success message from register -->
         <p class="success-message">{{ message }}</p>
         {% endif %} {% endfor %}
       </div>
 
-      <form method="POST" class="form-container">
+      <form method="POST">
         {% csrf_token %}
-        <div class="input-group">
+        <div>
           <label>Username</label>
-          <input
-            type="text"
-            name="username"
-            placeholder="Your handle"
-            required
-          />
+          <input type="text" name="username" required />
         </div>
-        <div class="input-group">
+        <div>
           <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            placeholder="••••••••"
-            required
-          />
+          <input type="password" name="password" required />
         </div>
-        <button type="submit" class="btn btn-primary">Sign In</button>
+        <button type="submit">Sign In</button>
       </form>
 
-      <div class="auth-footer">
+      <div>
         <p>New here? <a href="{% url 'register' %}">Create account</a></p>
-        <a href="{% url 'home' %}" class="back-home">← Back to home</a>
+        <a href="{% url 'home' %}">Back to home</a>
       </div>
     </main>
-
-    <script src="{% static 'js/theme.js'%}"></script>
-    <script src="{% static 'js/messagetimeout.js' %}"></script>
   </body>
 </html>
