@@ -15,6 +15,7 @@
 
       <div class="messages-container">
         {% for message in messages %} {% if message.tags == 'error' %}
+        <!-- Pops the error message after a user has done wrong input -->
         <p class="error-message">{{ message }}</p>
         {% endif %} {% endfor %}
       </div>

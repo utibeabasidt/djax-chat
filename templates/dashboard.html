@@ -13,6 +13,8 @@
       {% for message in messages %} {% if message.tags == 'success' %}
       <!-- Pops the success message gotten from login -->
       <p class="success-message">{{ message }}</p>
+      {% else %}
+      <p class="error-message">{{ message }}</p>
       {% endif %} {% endfor %}
     </div>
 

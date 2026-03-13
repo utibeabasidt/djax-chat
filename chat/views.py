@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from chat.models import Room, Message
 from django.contrib import messages
 from django.contrib.auth.models import User
@@ -81,6 +81,7 @@ def dashboard(request, username):
     return redirect(f'/dashboard/{username}/')
   return render(request, 'dashboard.html')
 
+# CREATE_ROOM
 @login_required(login_url='login')
 def create_room(request, username):
   if request.user.username != username:
@@ -102,6 +103,7 @@ def create_room(request, username):
   else:
     return render(request, 'create-room.html')
 
+# JOIN_ROOM
 @login_required(login_url='login')
 def join_room(request, username):
   if request.user.username != username:
@@ -123,14 +125,19 @@ def join_room(request, username):
       messages.error(request, 'Room does not exist. Please check the room name and try again.')
   return render(request, 'join-room.html')
     
+# ROOM
 @login_required(login_url='login')
 def room(request, username):
   room_name = request.GET.get('room-name')
+  # room = get_object_or_404(Room, room_name=room_name)
   if request.user.username != username:
     username = request.user.username
     return redirect(f'/room/{username}/?room-name={room_name}')
-  room = Room.objects.get(room_name=room_name) # getting all the objects that belong to the Room that has the room-name on the url (object = url)
-  username = User.objects.get(username=username) # get the username from the DB (var = object)
+  elif not Room.objects.filter(room_name=room_name).exists():
+    messages.error(request, f'Room name {room_name} does not exists.')
+    return redirect(f'/dashboard/{username}/')
+  
+  username = User.objects.get(username=username) 
   
   context = {
     'username': username,
