@@ -10,6 +10,7 @@
   <body>
     <div class="messages-container">
       {% for message in messages %}
+      <!-- Pops the message once a user enters a group via 'create' or 'join' -->
       <p class="{{ message.tags }}-message">{{ message }}</p>
       {% endfor %}
     </div>
