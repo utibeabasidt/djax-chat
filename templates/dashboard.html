@@ -21,7 +21,6 @@
     <div class="dashboard-container">
       <main class="main-view">
         <div>
-          {% if user.is_authenticated %}
           <h1>Welcome, <span>{{ user.username }}</span>!</h1>
           <p>
             Select a room from the sidebar to start chatting, or create a new
@@ -35,24 +34,17 @@
               >Join via Code</a
             >
           </div>
-          {% else %}
-          <h1>Welcome to DjaxChat!</h1>
-          <p>
-            Please <a href="{% url 'login' %}">log in</a> or
-            <a href="{% url 'register' %}">register</a> to start chatting.
-          </p>
-          {% endif %}
         </div>
       </main>
 
       <aside class="sidebar">
-        <div>
+        <!-- <div>
           <h3>Your Rooms</h3>
         </div>
         <div>
           <a href="#" class="room-item"> General Chat </a>
           <a href="#" class="room-item"> Python Devs </a>
-        </div>
+        </div> -->
         <div style="margin-top: 20px">
           <p>Logged in as: <strong>{{ user.username }}</strong></p>
           <a href="{% url 'logout' user.username %}">Logout</a>

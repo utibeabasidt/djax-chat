@@ -10,4 +10,6 @@ urlpatterns = [
   path('create_room/<str:username>/', views.create_room, name='create_room'),
   path('join_room/<str:username>/', views.join_room, name='join_room'),
   path('room/<str:username>/', views.room, name='room'),
+  path('send_message/', views.send_message, name='send_messages'),
+  path('get_messages/<str:room_name>/', views.get_messages, name='get_messages'),
 ]

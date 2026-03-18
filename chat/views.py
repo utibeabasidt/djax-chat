@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse, JsonResponse
 
 # HOME
 def home(request):
@@ -78,7 +79,7 @@ def dashboard(request, username):
   # if the user url is incorrect, refresh the page with the correct url route
   if request.user.username != username:
     username=request.user.username
-    return redirect(f'/dashboard/{username}/')
+    return redirect(f'/dashboard/{username}/')  
   return render(request, 'dashboard.html')
 
 # CREATE_ROOM
@@ -128,19 +129,56 @@ def join_room(request, username):
 # ROOM
 @login_required(login_url='login')
 def room(request, username):
+  # Get the room name from the URL (?room-name=...)
   room_name = request.GET.get('room-name')
-  # room = get_object_or_404(Room, room_name=room_name)
-  if request.user.username != username:
-    username = request.user.username
-    return redirect(f'/room/{username}/?room-name={room_name}')
-  elif not Room.objects.filter(room_name=room_name).exists():
-    messages.error(request, f'Room name {room_name} does not exists.')
-    return redirect(f'/dashboard/{username}/')
   
-  username = User.objects.get(username=username) 
+  # Validation: If room_name is missing entirely from the URL
+  if not room_name:
+    messages.error(request, "No room name provided.")
+    return redirect(f'/dashboard/{request.user.username}/')
+
+  # Security: Ensure user is looking at their own room path
+  if request.user.username != username:
+    return redirect(f'/room/{request.user.username}/?room-name={room_name}')
+
+  # Check database for existence
+  if not Room.objects.filter(room_name=room_name).exists():
+    messages.error(request, f'Room "{room_name}" does not exist.')
+    return redirect(f'/dashboard/{request.user.username}/')
+  
+  # If we got here, room_name is a valid string
+  room_details = get_object_or_404(Room, room_name=room_name)
   
   context = {
-    'username': username,
-    'room': room
+    'username': request.user.username,
+    'room': room_details
   }
   return render(request, 'room.html', context)
+
+# SEND TO DB
+@login_required(login_url='login')
+def send_message(request):
+  username = request.POST.get('username')
+  room_name = request.POST.get('room_name')
+  message = request.POST.get('message')
+  Message.objects.create(user=username, room_name=room_name, text=message)
+
+  return HttpResponse('message created ')
+
+# GET FROM DB
+def get_messages(request, room_name):
+  room_details = Room.objects.get(room_name=room_name) # get this room name
+  messages = Message.objects.filter(room_name=room_details.room_name) # filter the messages that belongs to this room name
+  data = []
+  # looping through each message to add a json about each message to the data 
+  for m in messages:
+    data.append({
+      "user": m.user,  # since it's a CharField
+      "text": m.text,
+      # Format the date into a readable string
+      "date": m.date.strftime("%b %d, %Y %I:%M %p"),  
+      # Example: "Mar 18, 2026 12:15 PM"
+    })
+  return JsonResponse({"messages": data})
+
+
